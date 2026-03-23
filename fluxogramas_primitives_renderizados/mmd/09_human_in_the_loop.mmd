@@ -1,0 +1,38 @@
+flowchart LR
+
+classDef autogen fill:#E8F0FE,stroke:#2563EB,stroke-width:1.5,color:#0F172A;
+classDef agentscope fill:#E8F0FE,stroke:#2563EB,stroke-width:1.5,color:#0F172A;
+classDef compare fill:#FFF7ED,stroke:#EA580C,stroke-width:1.5,color:#7C2D12;
+classDef neutral fill:#F8FAFC,stroke:#64748B,stroke-width:1.2,color:#0F172A;
+classDef custom fill:#FEF2F2,stroke:#DC2626,stroke-width:1.5,color:#7F1D1D;
+
+N0["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+
+subgraph AG["AutoGen"]
+direction TB
+AG1["Task com aprovação"]:::autogen --> AG2["HUMAN_APPROVAL"]:::autogen
+AG2 --> AG3{"Aprovado?"}:::neutral
+AG3 -->|Sim| AG4["build_replay_assistant(...)"]:::autogen
+AG4 --> AG5["tool_call_result(...)"]:::autogen
+AG5 --> AG6["run_agent_example(...)"]:::autogen
+AG3 -->|Não| AG7["Encerrar / rejeitar"]:::autogen
+end
+
+subgraph CMP["Comparação estrutural"]
+direction TB
+C1["AutoGen: gate humano fora da primitive principal"]:::compare
+C2["AgentScope: gate humano fora da primitive principal"]:::compare
+C1 --> C3["Leitura: não houve vantagem estrutural clara neste recorte"]:::compare
+C2 --> C3
+end
+
+subgraph AS["AgentScope"]
+direction TB
+AS1["Task com aprovação"]:::agentscope --> AS2["reviewer = build_agent"]:::agentscope
+AS2 --> AS3["proposal = reviewer(Msg(...))"]:::agentscope
+AS3 --> AS4{"Aprovado?"}:::neutral
+AS4 -->|Sim| AS5["executor = build_agent(...)"]:::agentscope
+AS5 --> AS6["Toolkit(list_directory_tool)"]:::agentscope
+AS6 --> AS7["ToolUseBlock -> execução"]:::agentscope
+AS4 -->|Não| AS8["Encerrar / rejeitar"]:::agentscope
+end

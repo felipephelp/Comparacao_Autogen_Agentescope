@@ -1,0 +1,128 @@
+[
+  {
+    "example_id": "01_basic_agent_chat",
+    "title": "Agente único",
+    "autogen_source": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\examples\\01_basic_agent_chat.py",
+    "agentscope_source": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\agentscope_equivalents\\01_basic_agent_chat.py",
+    "agentscope_status": "equivalente construído",
+    "closest_agentscope_example": "examples/agent/react_agent/main.py",
+    "autogen_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\01_basic_agent_chat",
+    "agentscope_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\01_basic_agent_chat",
+    "autogen_output": "AutoGen can orchestrate autonomous agents, tools, and workflows in a reusable way.",
+    "agentscope_output": "AutoGen can orchestrate autonomous agents, tools, and workflows in a reusable way.",
+    "autogen_tool_calls": 0,
+    "agentscope_tool_calls": 0,
+    "autogen_loc": 38,
+    "agentscope_loc": 50,
+    "copied_reference": {
+      "example_id": "01_basic_agent_chat",
+      "source_dir": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\samples\\expected_outputs\\01_basic_agent_chat",
+      "target_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\01_basic_agent_chat"
+    }
+  },
+  {
+    "example_id": "02_tools_file_explorer",
+    "title": "Uso de ferramenta de arquivos",
+    "autogen_source": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\examples\\02_tools_file_explorer.py",
+    "agentscope_source": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\agentscope_equivalents\\02_tools_file_explorer.py",
+    "agentscope_status": "equivalente construído",
+    "closest_agentscope_example": "examples/agent/react_agent/main.py",
+    "autogen_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\02_tools_file_explorer",
+    "agentscope_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\02_tools_file_explorer",
+    "autogen_output": "The folder contains two project files. Both are ready for downstream analysis.",
+    "agentscope_output": "The folder contains two project files. Both are ready for downstream analysis.",
+    "autogen_tool_calls": 2,
+    "agentscope_tool_calls": 2,
+    "autogen_loc": 52,
+    "agentscope_loc": 68,
+    "copied_reference": {
+      "example_id": "02_tools_file_explorer",
+      "source_dir": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\samples\\expected_outputs\\02_tools_file_explorer",
+      "target_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\02_tools_file_explorer"
+    }
+  },
+  {
+    "example_id": "04_multi_agent_handoff",
+    "title": "Handoff multiagente",
+    "autogen_source": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\examples\\04_multi_agent_handoff.py",
+    "agentscope_source": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\agentscope_equivalents\\04_multi_agent_handoff.py",
+    "agentscope_status": "equivalente construído",
+    "closest_agentscope_example": "examples/workflows/multiagent_conversation/main.py",
+    "autogen_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\04_multi_agent_handoff",
+    "agentscope_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\04_multi_agent_handoff",
+    "autogen_output": "Execution result: risks = onboarding delay; actions = automate onboarding and segment tracking.",
+    "agentscope_output": "Execution result: risks = onboarding delay; actions = automate onboarding and segment tracking.",
+    "autogen_tool_calls": 0,
+    "agentscope_tool_calls": 0,
+    "autogen_loc": 51,
+    "agentscope_loc": 67,
+    "copied_reference": {
+      "example_id": "04_multi_agent_handoff",
+      "source_dir": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\samples\\expected_outputs\\04_multi_agent_handoff",
+      "target_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\04_multi_agent_handoff"
+    }
+  },
+  {
+    "example_id": "05_planner_executor",
+    "title": "Planner + executor",
+    "autogen_source": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\examples\\05_planner_executor.py",
+    "agentscope_source": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\agentscope_equivalents\\05_planner_executor.py",
+    "agentscope_status": "equivalente construído",
+    "closest_agentscope_example": "examples/workflows/multiagent_conversation/main.py",
+    "autogen_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\05_planner_executor",
+    "agentscope_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\05_planner_executor",
+    "autogen_output": "Execution complete: text-like files were listed from the data folder.",
+    "agentscope_output": "Execution complete: text-like files were listed from the data folder.",
+    "autogen_tool_calls": 2,
+    "agentscope_tool_calls": 2,
+    "autogen_loc": 65,
+    "agentscope_loc": 80,
+    "copied_reference": {
+      "example_id": "05_planner_executor",
+      "source_dir": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\samples\\expected_outputs\\05_planner_executor",
+      "target_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\05_planner_executor"
+    }
+  },
+  {
+    "example_id": "06_reflection_loop",
+    "title": "Loop de reflexão",
+    "autogen_source": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\examples\\06_reflection_loop.py",
+    "agentscope_source": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\agentscope_equivalents\\06_reflection_loop.py",
+    "agentscope_status": "sem exemplo oficial equivalente; versão construída",
+    "closest_agentscope_example": "não encontrado",
+    "autogen_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\06_reflection_loop",
+    "agentscope_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\06_reflection_loop",
+    "autogen_output": "Draft v2: Build explorer + deterministic sample outputs + validation checklist.",
+    "agentscope_output": "Draft v2: Build explorer + deterministic sample outputs + validation checklist.",
+    "autogen_tool_calls": 0,
+    "agentscope_tool_calls": 0,
+    "autogen_loc": 54,
+    "agentscope_loc": 58,
+    "copied_reference": {
+      "example_id": "06_reflection_loop",
+      "source_dir": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\samples\\expected_outputs\\06_reflection_loop",
+      "target_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\06_reflection_loop"
+    }
+  },
+  {
+    "example_id": "09_human_in_the_loop",
+    "title": "Human-in-the-loop",
+    "autogen_source": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\examples\\09_human_in_the_loop.py",
+    "agentscope_source": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\agentscope_equivalents\\09_human_in_the_loop.py",
+    "agentscope_status": "sem exemplo oficial equivalente; versão construída",
+    "closest_agentscope_example": "não encontrado",
+    "autogen_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\09_human_in_the_loop",
+    "agentscope_output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\09_human_in_the_loop",
+    "autogen_output": "Execution finished after human approval.",
+    "agentscope_output": "Execution finished after human approval.",
+    "autogen_tool_calls": 2,
+    "agentscope_tool_calls": 2,
+    "autogen_loc": 88,
+    "agentscope_loc": 92,
+    "copied_reference": {
+      "example_id": "09_human_in_the_loop",
+      "source_dir": "C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\samples\\expected_outputs\\09_human_in_the_loop",
+      "target_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\autogen\\09_human_in_the_loop"
+    }
+  }
+]

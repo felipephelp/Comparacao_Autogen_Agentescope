@@ -1,0 +1,167 @@
+%% Fluxogramas estruturais comparativos das primitives AutoGen vs AgentScope
+%% Renderização sugerida:
+%% mmdc -i fluxogramas_primitives_comparativos.mmd -o fluxogramas_primitives_comparativos.svg
+
+flowchart TB
+
+classDef autogen fill:#E8F0FE,stroke:#2563EB,stroke-width:1.5,color:#0F172A;
+classDef agentscope fill:#E8F0FE,stroke:#2563EB,stroke-width:1.5,color:#0F172A;
+classDef compare fill:#FFF7ED,stroke:#EA580C,stroke-width:1.5,color:#7C2D12;
+classDef neutral fill:#F8FAFC,stroke:#64748B,stroke-width:1.2,color:#0F172A;
+classDef custom fill:#FEF2F2,stroke:#DC2626,stroke-width:1.5,color:#7F1D1D;
+
+subgraph LEG["Legenda"]
+direction LR
+L1["Primitive ou etapa nativa"]:::autogen
+L2["Camada custom de equivalência"]:::custom
+L3["Leitura comparativa"]:::compare
+L4["Decisão / gate"]:::neutral
+end
+
+subgraph S1["01. Agente único"]
+direction LR
+S1N["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+subgraph AG1["AutoGen"]
+direction TB
+AG1_1["Task de entrada"]:::autogen --> AG1_2["run_agent_example(...)"]:::autogen
+AG1_2 --> AG1_3["build_replay_assistant(...)"]:::autogen
+AG1_3 --> AG1_4["ReplayChatCompletionClient"]:::autogen
+AG1_4 --> AG1_5["AssistantAgent.run(...)"]:::autogen
+AG1_5 --> AG1_6["output_writer / export_task_result"]:::autogen
+end
+subgraph AS1["AgentScope"]
+direction TB
+AS1_1["Task de entrada"]:::agentscope --> AS1_2["build_agent(...)"]:::agentscope
+AS1_2 --> AS1_3["ScriptedChatModel"]:::custom
+AS1_3 --> AS1_4["Msg('user', ...)"]:::agentscope
+AS1_4 --> AS1_5["agent(...) / resposta única"]:::agentscope
+AS1_5 --> AS1_6["common.py export layer"]:::custom
+end
+S1C["Comparação<br/>Menos montagem não significa menos caixas no fluxo<br/>Significa menos código adaptador fora do framework analisado"]:::compare
+AG1_3 --- S1C --- AS1_3
+end
+
+subgraph S2["02. Ferramenta de arquivos"]
+direction LR
+S2N["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+subgraph AG2["AutoGen"]
+direction TB
+AG2_1["Task de inspeção"]:::autogen --> AG2_2["build_replay_assistant(...)"]:::autogen
+AG2_2 --> AG2_3["tools = file_explorer_tools()"]:::autogen
+AG2_3 --> AG2_4["tool_call_result(...)"]:::autogen
+AG2_4 --> AG2_5["AssistantAgent.run(...)"]:::autogen
+AG2_5 --> AG2_6["Saída final + artifacts"]:::autogen
+end
+subgraph AS2["AgentScope"]
+direction TB
+AS2_1["Task de inspeção"]:::agentscope --> AS2_2["build_agent(...)"]:::agentscope
+AS2_2 --> AS2_3["Toolkit(...)"]:::agentscope
+AS2_3 --> AS2_4["ToolUseBlock / tool_use(...)"]:::agentscope
+AS2_4 --> AS2_5["ToolResultBlock / tool_result"]:::agentscope
+AS2_5 --> AS2_6["ReActAgent / resposta final"]:::agentscope
+end
+S2C["Comparação<br/>AutoGen: fluxo mais curto com tool_call_result<br/>AgentScope: ciclo de ferramenta fica mais explícito"]:::compare
+AG2_4 --- S2C --- AS2_4
+end
+
+subgraph S3["04. Handoff multiagente"]
+direction LR
+S3N["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+subgraph AG3["AutoGen"]
+direction TB
+AG3_1["Task de handoff"]:::autogen --> AG3_2["planner = build_replay_assistant"]:::autogen
+AG3_2 --> AG3_3["analyst = build_replay_assistant"]:::autogen
+AG3_3 --> AG3_4["RoundRobinGroupChat([planner, analyst])"]:::autogen
+AG3_4 --> AG3_5["Turno 1: planner"]:::autogen
+AG3_5 --> AG3_6["Turno 2: analyst"]:::autogen
+AG3_6 --> AG3_7["run_agent_example(...)"]:::autogen
+end
+subgraph AS3["AgentScope"]
+direction TB
+AS3_1["Task de handoff"]:::agentscope --> AS3_2["planner = build_agent"]:::agentscope
+AS3_2 --> AS3_3["analyst = build_agent"]:::agentscope
+AS3_3 --> AS3_4["MsgHub(participants=[planner, analyst])"]:::agentscope
+AS3_4 --> AS3_5["sequential_pipeline([...])"]:::agentscope
+AS3_5 --> AS3_6["planner recebe e publica"]:::agentscope
+AS3_6 --> AS3_7["analyst recebe e responde"]:::agentscope
+end
+S3C["Comparação<br/>AutoGen: handoff turn-based é nativo e conciso<br/>AgentScope: topologia de comunicação fica visível"]:::compare
+AG3_4 --- S3C --- AS3_4
+end
+
+subgraph S4["05. Planner + executor"]
+direction LR
+S4N["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+subgraph AG4["AutoGen"]
+direction TB
+AG4_1["Task de workflow"]:::autogen --> AG4_2["planner = build_replay_assistant"]:::autogen
+AG4_2 --> AG4_3["executor = build_replay_assistant"]:::autogen
+AG4_3 --> AG4_4["tools = file_explorer_tools()"]:::autogen
+AG4_4 --> AG4_5["tool_call_result(...)"]:::autogen
+AG4_5 --> AG4_6["RoundRobinGroupChat([planner, executor])"]:::autogen
+AG4_6 --> AG4_7["Planner -> Executor -> Saída"]:::autogen
+end
+subgraph AS4["AgentScope"]
+direction TB
+AS4_1["Task de workflow"]:::agentscope --> AS4_2["planner = build_agent"]:::agentscope
+AS4_2 --> AS4_3["executor = build_agent"]:::agentscope
+AS4_3 --> AS4_4["Toolkit(list_text_files_tool)"]:::agentscope
+AS4_4 --> AS4_5["MsgHub(...)"]:::agentscope
+AS4_5 --> AS4_6["sequential_pipeline([planner, executor])"]:::agentscope
+AS4_6 --> AS4_7["ToolUseBlock -> ToolResultBlock"]:::agentscope
+AS4_7 --> AS4_8["Executor responde"]:::agentscope
+end
+S4C["Comparação<br/>AutoGen: planner + executor cabe em poucas primitives<br/>AgentScope: separa melhor fluxo, ownership e toolkit"]:::compare
+AG4_6 --- S4C --- AS4_6
+end
+
+subgraph S5["06. Loop de reflexão"]
+direction LR
+S5N["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+subgraph AG5["AutoGen"]
+direction TB
+AG5_1["Task inicial"]:::autogen --> AG5_2["build_replay_assistant(...)"]:::autogen
+AG5_2 --> AG5_3["Fila de respostas roteirizadas"]:::autogen
+AG5_3 --> AG5_4["Draft v1"]:::autogen
+AG5_4 --> AG5_5["Critique"]:::autogen
+AG5_5 --> AG5_6["Draft v2"]:::autogen
+AG5_6 --> AG5_7["run_agent_example(...)"]:::autogen
+end
+subgraph AS5["AgentScope"]
+direction TB
+AS5_1["Task inicial"]:::agentscope --> AS5_2["build_agent(...)"]:::agentscope
+AS5_2 --> AS5_3["ScriptedChatModel"]:::agentscope
+AS5_3 --> AS5_4["Msg 1 -> Draft v1"]:::agentscope
+AS5_4 --> AS5_5["Msg 2 -> Critique"]:::agentscope
+AS5_5 --> AS5_6["Msg 3 -> Draft v2"]:::agentscope
+AS5_6 --> AS5_7["Export layer customizada"]:::agentscope
+end
+S5C["Comparação<br/>AutoGen: padrão já existia pronto no recorte<br/>AgentScope: mesmo comportamento exigiu loop manual explícito"]:::compare
+AG5_3 --- S5C --- AS5_4
+end
+
+subgraph S6["09. Human-in-the-loop"]
+direction LR
+S6N["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+subgraph AG6["AutoGen"]
+direction TB
+AG6_1["Task com aprovação"]:::autogen --> AG6_2["HUMAN_APPROVAL"]:::autogen
+AG6_2 --> AG6_3{"Aprovado?"}:::neutral
+AG6_3 -->|Sim| AG6_4["build_replay_assistant(...)"]:::autogen
+AG6_4 --> AG6_5["tool_call_result(...)"]:::autogen
+AG6_5 --> AG6_6["run_agent_example(...)"]:::autogen
+AG6_3 -->|Não| AG6_7["Encerrar / rejeitar"]:::autogen
+end
+subgraph AS6["AgentScope"]
+direction TB
+AS6_1["Task com aprovação"]:::agentscope --> AS6_2["reviewer = build_agent"]:::agentscope
+AS6_2 --> AS6_3["proposal = reviewer(Msg(...))"]:::agentscope
+AS6_3 --> AS6_4{"Aprovado?"}:::neutral
+AS6_4 -->|Sim| AS6_5["executor = build_agent(...)"]:::agentscope
+AS6_5 --> AS6_6["Toolkit(list_directory_tool)"]:::agentscope
+AS6_6 --> AS6_7["ToolUseBlock -> execução"]:::agentscope
+AS6_4 -->|Não| AS6_8["Encerrar / rejeitar"]:::agentscope
+end
+S6C["Comparação<br/>Sem vantagem clara<br/>Nos dois lados o gate humano ficou fora da primitive principal"]:::compare
+AG6_3 --- S6C --- AS6_4
+end

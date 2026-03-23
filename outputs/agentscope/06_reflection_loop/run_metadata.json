@@ -1,0 +1,12 @@
+{
+  "example_id": "06_reflection_loop",
+  "task": "Produce a revised final plan after reflection.",
+  "timestamp_utc": "2026-03-19T19:10:03.506368+00:00",
+  "elapsed_seconds": 0.001,
+  "message_count": 4,
+  "framework": "AgentScope",
+  "comparison_with": "AutoGen",
+  "example_type": "reflection_loop",
+  "closest_official_agentscope_example": "not_found_constructed_example",
+  "equivalence_status": "constructed_equivalent"
+}

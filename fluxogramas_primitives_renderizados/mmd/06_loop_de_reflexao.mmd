@@ -1,0 +1,37 @@
+flowchart LR
+
+classDef autogen fill:#E8F0FE,stroke:#2563EB,stroke-width:1.5,color:#0F172A;
+classDef agentscope fill:#E8F0FE,stroke:#2563EB,stroke-width:1.5,color:#0F172A;
+classDef compare fill:#FFF7ED,stroke:#EA580C,stroke-width:1.5,color:#7C2D12;
+classDef neutral fill:#F8FAFC,stroke:#64748B,stroke-width:1.2,color:#0F172A;
+classDef custom fill:#FEF2F2,stroke:#DC2626,stroke-width:1.5,color:#7F1D1D;
+
+N0["Leitura visual<br/>Azul = primitive ou etapa nativa<br/>Vermelho = camada custom criada para equivalência"]:::compare
+
+subgraph AG["AutoGen"]
+direction TB
+AG1["Task inicial"]:::autogen --> AG2["build_replay_assistant(...)"]:::autogen
+AG2 --> AG3["Fila de respostas roteirizadas"]:::autogen
+AG3 --> AG4["Draft v1"]:::autogen
+AG4 --> AG5["Critique"]:::autogen
+AG5 --> AG6["Draft v2"]:::autogen
+AG6 --> AG7["run_agent_example(...)"]:::autogen
+end
+
+subgraph CMP["Comparação estrutural"]
+direction TB
+C1["AutoGen destaca:<br/>padrão já presente no recorte"]:::compare
+C2["AgentScope destaca:<br/>processo intermediário mais explícito"]:::compare
+C1 --> C3["Leitura: o AgentScope chegou no mesmo resultado,<br/>mas exigiu loop manual construído na comparação"]:::compare
+C2 --> C3
+end
+
+subgraph AS["AgentScope"]
+direction TB
+AS1["Task inicial"]:::agentscope --> AS2["build_agent(...)"]:::agentscope
+AS2 --> AS3["ScriptedChatModel"]:::custom
+AS3 --> AS4["Msg 1 -> Draft v1"]:::agentscope
+AS4 --> AS5["Msg 2 -> Critique"]:::agentscope
+AS5 --> AS6["Msg 3 -> Draft v2"]:::agentscope
+AS6 --> AS7["Export layer customizada"]:::custom
+end

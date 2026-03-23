@@ -1,0 +1,38 @@
+[
+  {
+    "example_file": "01_basic_agent_chat.py",
+    "output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\01_basic_agent_chat",
+    "final_output": "AutoGen can orchestrate autonomous agents, tools, and workflows in a reusable way.",
+    "elapsed_seconds": 0.0007
+  },
+  {
+    "example_file": "02_tools_file_explorer.py",
+    "output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\02_tools_file_explorer",
+    "final_output": "The folder contains two project files. Both are ready for downstream analysis.",
+    "elapsed_seconds": 0.0019
+  },
+  {
+    "example_file": "04_multi_agent_handoff.py",
+    "output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\04_multi_agent_handoff",
+    "final_output": "Execution result: risks = onboarding delay; actions = automate onboarding and segment tracking.",
+    "elapsed_seconds": 0.0009
+  },
+  {
+    "example_file": "05_planner_executor.py",
+    "output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\05_planner_executor",
+    "final_output": "Execution complete: text-like files were listed from the data folder.",
+    "elapsed_seconds": 0.0032
+  },
+  {
+    "example_file": "06_reflection_loop.py",
+    "output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\06_reflection_loop",
+    "final_output": "Draft v2: Build explorer + deterministic sample outputs + validation checklist.",
+    "elapsed_seconds": 0.001
+  },
+  {
+    "example_file": "09_human_in_the_loop.py",
+    "output_dir": "C:\\Users\\fepac\\Unicamp_Project\\Comparacao_Autogen_Agentescope\\outputs\\agentscope\\09_human_in_the_loop",
+    "final_output": "Execution finished after human approval.",
+    "elapsed_seconds": 0.0018
+  }
+]

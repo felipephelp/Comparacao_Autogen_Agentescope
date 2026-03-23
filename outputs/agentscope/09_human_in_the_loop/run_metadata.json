@@ -1,0 +1,13 @@
+{
+  "example_id": "09_human_in_the_loop",
+  "task": "Human approved. Execute the proposed action for: C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\data\\documents",
+  "timestamp_utc": "2026-03-19T19:10:03.531271+00:00",
+  "elapsed_seconds": 0.0018,
+  "message_count": 4,
+  "framework": "AgentScope",
+  "comparison_with": "AutoGen",
+  "example_type": "human_in_the_loop",
+  "closest_official_agentscope_example": "not_found_constructed_example",
+  "equivalence_status": "constructed_equivalent",
+  "approved": true
+}

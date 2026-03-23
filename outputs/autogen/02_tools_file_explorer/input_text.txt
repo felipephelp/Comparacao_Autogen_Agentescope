@@ -1,0 +1,1 @@
+﻿Inspect this directory and summarize what exists: ../AutoGen/data/documents

@@ -1,0 +1,7 @@
+{
+  "tool_used": "list_directory_tool",
+  "expected_files": [
+    "project_overview.txt",
+    "quarterly_report.txt"
+  ]
+}

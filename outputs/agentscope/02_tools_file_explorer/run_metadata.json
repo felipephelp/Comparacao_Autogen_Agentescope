@@ -1,0 +1,12 @@
+{
+  "example_id": "02_tools_file_explorer",
+  "task": "Inspect this directory and summarize what exists: C:\\Users\\fepac\\Unicamp_Project\\AutoGen\\data\\documents",
+  "timestamp_utc": "2026-03-19T19:10:03.480505+00:00",
+  "elapsed_seconds": 0.0019,
+  "message_count": 4,
+  "framework": "AgentScope",
+  "comparison_with": "AutoGen",
+  "example_type": "tool_call",
+  "closest_official_agentscope_example": "examples/agent/react_agent/main.py",
+  "equivalence_status": "constructed_equivalent"
+}

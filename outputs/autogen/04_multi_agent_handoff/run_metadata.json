@@ -1,0 +1,10 @@
+{
+  "example_id": "04_multi_agent_handoff",
+  "task": "Perform a simple planner-to-analyst handoff for the sample documents.",
+  "timestamp_utc": "2026-03-09T12:23:50.681920+00:00",
+  "message_count": 3,
+  "stop_reason": "Maximum number of turns 2 reached.",
+  "elapsed_seconds": 0.0042,
+  "example_type": "multi_agent_handoff",
+  "max_turns": 2
+}

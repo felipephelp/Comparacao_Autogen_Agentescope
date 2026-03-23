@@ -1,0 +1,8 @@
+{
+  "stages": [
+    "draft_v1",
+    "critique",
+    "draft_v2"
+  ],
+  "implementation_note": "Built manually with repeated agent calls."
+}
